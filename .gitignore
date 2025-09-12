@@ -1,0 +1,66 @@
+# Python cache/bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+
+# Virtualenvs
+.env
+.venv
+env/
+venv/
+
+# Environment / config
+*.env
+.env.*
+
+# Pytest / coverage
+.cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Mypy / type-check
+.mypy_cache/
+.dmypy.json
+
+# Ruff / lint
+.ruff_cache/
+
+# Database files
+data/*.db
+data/*.sqlite3
+
+# Alembic migration cache
+alembic/__pycache__/
+alembic/*.pyc
+
+# Hugging Face / Transformers cache
+hf_cache/
+huggingface/
+~/.cache/huggingface/
+
+# Docker artifacts
+*.log
+*.pid
+*.pid.lock
+docker-compose.override.yml
+
+# Node / UI build (if you check in your UI code)
+ui/node_modules/
+ui/build/
+ui/dist/
+ui/.next/
+ui/.nuxt/
+ui/.cache/
+
+# VSCode / PyCharm
+.vscode/
+.idea/
+
+# MacOS / system
+.DS_Store
+Thumbs.db

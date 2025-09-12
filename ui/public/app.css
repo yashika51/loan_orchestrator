@@ -1,0 +1,301 @@
+:root {
+  --ui-font-size: 13px;
+  --radius: 10px;
+
+  --border: #e5e7eb;
+  --text: #0f172a;
+  --muted: #64748b;
+  --bg: #ffffff;
+  --surface: #fbfbfd;
+
+  --btn-bg: #ffffff;
+  --btn-text: var(--text);
+  --btn-border: #d1d5db;
+
+  --primary-bg: #2563eb;
+  --primary-border: #1d4ed8;
+  --primary-text: #ffffff;
+
+  --danger-text: #b91c1c;
+  --danger-border: #ef4444;
+
+  --ok-bg: #dcfce7;
+  --ok-text: #14532d;
+  --fail-bg: #fee2e2;
+  --fail-text: #7f1d1d;
+
+  /* Raw JSON header chip */
+  --json-chip-bg: #e0f2fe;   /* light sky */
+  --json-chip-text: #0c4a6e; /* slate/teal */
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: var(--text);
+  font: var(--ui-font-size)/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+/* --------- Page header --------- */
+.page { padding: 12px; }
+.page-header { margin: 4px 0 8px; }
+.page-header h1 { margin: 0 0 4px 0; }
+
+/* --------- Cards & layout --------- */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.card > header,
+.card-title {
+  background: #f3f5f9;
+  border-bottom: 1px solid var(--border);
+  padding: .75rem 1.1rem;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card > section, .card > footer { padding: .9rem 1.1rem; }
+
+/* extra left/right breathing room inside editor cards */
+.inset { padding-left: .6rem; padding-right: .6rem; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.stack { display: grid; gap: 1rem; }
+
+/* Lists */
+.list { list-style: none; margin: 0; padding: 0; }
+.list > li {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .65rem 1.1rem; border-top: 1px solid var(--border);
+}
+.truncate { min-width: 0; }
+.item-title { font-weight: 600; }
+
+/* --------- Typography / labels --------- */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: .8rem 0 .5rem;
+}
+
+/* Make labels flex-columns so inputs align from the top */
+.label { display: flex; flex-direction: column; margin: 6px 0; }
+.field-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  white-space: nowrap;     /* keep long titles on one line */
+  min-height: 18px;        /* uniform label height */
+}
+
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.error { color: var(--danger-text); }
+
+/* “Details” & “Steps” hierarchy */
+.details-block { margin-top: .25rem; }
+.summary {
+  list-style: none;
+  font-size: 14px;
+  font-weight: 650;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: .65rem 0 .45rem;
+}
+details > summary { cursor: pointer; }
+.steps-heading {
+  font-size: 18px;
+  font-weight: 600;
+  color: #475569;
+  margin: .7rem 0 .6rem;
+}
+
+/* Raw JSON header */
+.json-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--json-chip-text);
+  margin: .25rem 0 .5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--json-chip-bg);
+  border: 1px solid var(--border);
+  padding: .65rem .85rem;   /* bigger */
+  border-radius: 12px;      /* rounder */
+}
+
+/* --------- Inputs --------- */
+input, select, textarea, button { font-size: 13px; }
+.input, .textarea, select {
+  width: 100%;
+  border: 1px solid var(--btn-border);
+  border-radius: 8px;
+  padding: .5rem .6rem;
+  background: var(--bg);
+}
+
+/* Keep inputs uniform height */
+.input, select { height: 40px; }
+
+/* Select-specific fixes so text isn't clipped or hidden under the arrow */
+select {
+  line-height: 1.35;            /* prevents top/bottom clipping */
+  padding-top: .4rem;
+  padding-bottom: .4rem;
+  padding-right: 2.25rem;       /* room for native arrow */
+}
+select option {
+  line-height: 1.4;             /* roomier rows in the dropdown list */
+  white-space: normal;          /* allow wrap where supported */
+}
+
+.textarea { min-height: 110px; }
+/* Taller JSON editor specifically */
+.textarea.json-editor { min-height: 180px; font-size: 12.5px; }
+
+/* --------- Buttons (uniform) --------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .44rem .72rem;  /* unified size */
+  border: 1px solid var(--btn-border);
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1;
+  min-height: 34px;
+}
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary-bg);
+  border-color: var(--primary-border);
+  color: var(--primary-text);
+}
+.btn-danger {
+  background: #fff;
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+.btn-ghost {
+  background: #fff;
+  border-color: var(--btn-border);
+  color: var(--text);
+}
+
+/* Make the Show/Hide button in the JSON chip feel balanced */
+.json-title .btn { min-height: 32px; padding: .35rem .7rem; font-weight: 600; }
+
+/* Icon-sized buttons — consistent with other buttons */
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  min-width: 34px;
+  line-height: 1;
+}
+
+/* --------- Badges / Pills --------- */
+.badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #eef2ff; color: #3730a3; border: 1px solid #e5e7eb; }
+.badge.success { background: var(--ok-bg); color: var(--ok-text); border-color: #a7f3d0; }
+.badge.danger  { background: var(--fail-bg); color: var(--fail-text); border-color: #fecaca; }
+
+/* --------- Code / results --------- */
+pre {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .7rem;
+  font-size: 12px;
+  overflow: auto;
+  margin: .35rem 0 0;
+}
+
+/* Step & rule blocks */
+.step-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+  margin: 10px .25rem;
+}
+
+.rule-row {
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: .7rem;
+  margin: .6rem .25rem;
+  background: #fff;
+}
+.rule-row__actions { display: flex; gap: 6px; }
+
+/* Utilities */
+.row { display: flex; align-items: center; }
+.row.gap { gap: 8px; }
+.mt { margin-top: 8px; }
+
+.grid { display: grid; gap: 8px; }
+.grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.align-end { align-items: end; }   /* existing */
+.align-start { align-items: start; }/* to prevent “hanging” inputs */
+
+
+/* ----- Result section ----- */
+.result-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;   /* muted slate */
+  margin-bottom: 6px;
+}
+
+.final-status-label {
+  font-size: 16px;
+  font-weight: 700;
+  margin-right: .4rem;
+}
+
+.final-status-pill {
+  flex: 1;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  padding: .4rem .8rem;
+  border-radius: 8px;
+}
+
+/* color-coded states */
+.final-status-pill.approved {
+  background: #dcfce7;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+.final-status-pill.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.final-status-pill.needs_review {
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde68a;
+}

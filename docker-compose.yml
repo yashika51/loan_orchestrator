@@ -1,0 +1,25 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        ORCH_DATABASE_URL: sqlite:///./data/app.db
+    environment:
+      ORCH_DATABASE_URL: sqlite:///./data/app.db
+      HF_HOME: /usr/local/hf_cache
+      TRANSFORMERS_CACHE: /usr/local/hf_cache
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+
+  ui:
+    build:
+      context: ./ui
+      args:
+        API_BASE: ${API_BASE:-http://localhost:8000}
+    environment:
+      API_BASE: ${API_BASE:-http://localhost:8000}
+    depends_on: [app]
+    ports:
+      - "8080:80"

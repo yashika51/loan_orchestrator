@@ -9,7 +9,7 @@ psycopg[binary]==3.2.1
 openai==1.51.0
 ulid-py==1.1.0
 transformers==4.44.2
-torch==2.4.0 ; platform_system!="Windows"
+torch==2.8.0 ; platform_system!="Windows"
 black==24.8.0
 ruff==0.6.4
 pytest==8.3.2
